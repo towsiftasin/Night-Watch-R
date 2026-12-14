@@ -19,10 +19,10 @@ app.add_middleware(
         "http://localhost:5173",
         "https://night-watch-r1.vercel.app",
     ],
+    allow_origin_regex=r"https://night-watch-r1-[a-z0-9-]+-event-horizon3\.vercel\.app",
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
-
 
 @app.get("/health")
 def health():
