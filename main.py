@@ -17,7 +17,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://night-watch-frontend.vercel.app",
+        "https://night-watch-r1.vercel.app/",
     ],
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
