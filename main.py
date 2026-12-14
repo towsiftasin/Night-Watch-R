@@ -6,12 +6,22 @@ processing stub (processor.py). No banking or rules exist yet.
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 
 from validation import Reject, validate_event, check_known_accounts
 from session import sessions, create_session
 from sequencer import submit
 
 app = FastAPI(title="Night Watch")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://night-watch-frontend.vercel.app",
+    ],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 @app.get("/health")
