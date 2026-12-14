@@ -198,3 +198,12 @@ def test_out_of_order_arrival_with_valid_ts_still_works():
             assert (r3.status_code, r4.status_code) == (200, 200)
             assert sessions[sid].processing_log == [1, 2, 3, 4]
     asyncio.run(go())
+
+
+def test_ts_helper_handles_large_seq():
+    from tests.helpers import _ts
+    assert _ts(1)   == "2026-12-10T23:01:00+06:00"
+    assert _ts(59)  == "2026-12-10T23:59:00+06:00"
+    assert _ts(60)  == "2026-12-11T00:00:00+06:00"
+    assert _ts(100) == "2026-12-11T00:40:00+06:00"
+    assert _ts(121) == "2026-12-11T01:01:00+06:00"

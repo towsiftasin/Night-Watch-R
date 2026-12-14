@@ -21,8 +21,10 @@ def make_client():
 
 
 def _ts(n):
-    return f"2026-12-10T23:{n:02d}:00+06:00"
-
+    hh = 23 + (n // 60)
+    mm = n % 60
+    day = 11 if hh >= 24 else 10
+    return f"2026-12-{day:02d}T{hh % 24:02d}:{mm:02d}:00+06:00"
 
 def _env(sid, seq, typ):
     return {"session_id": sid, "seq": seq, "type": typ, "ts": _ts(seq), "received_at": _ts(seq)}
